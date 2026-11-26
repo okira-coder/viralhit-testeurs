@@ -138,7 +138,7 @@ jobs:
           path: src
           persist-credentials: false
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with: { node-version: 22 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "17" }
       - uses: gradle/actions/setup-gradle@v4   # Gradle cache between runs
@@ -195,7 +195,7 @@ jobs:
           path: src
           persist-credentials: false
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with: { node-version: 22 }
       - uses: actions/setup-java@v4   # Kotlin Multiplatform builds call Gradle from Xcode
         with: { distribution: temurin, java-version: "17" }
       - name: Latest Xcode
@@ -306,6 +306,9 @@ jobs:
           sudo iptables -I OUTPUT -m owner --gid-owner noinet ! -o lo -j REJECT
           sudo ip6tables -I OUTPUT -m owner --gid-owner noinet ! -o lo -j REJECT
 
+      - name: ViralHit, code des comptes de test dans le brief (jamais commité)
+        env: { CODE: "${{ secrets.VIRALHIT_TEST_CODE }}" }
+        run: '[ -z "$CODE" ] || sed -i.bak "s/__CODE_DE_TEST__/$CODE/g" briefs/viralhit.md'
       - name: Emulator + agent
         uses: reactivecircus/android-emulator-runner@v2
         env:
@@ -430,6 +433,9 @@ jobs:
           GH_TOKEN: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}
         run: bash scripts/bug_report.sh
 
+      - name: ViralHit, code des comptes de test dans le brief (jamais commité)
+        env: { CODE: "${{ secrets.VIRALHIT_TEST_CODE }}" }
+        run: '[ -z "$CODE" ] || sed -i.bak "s/__CODE_DE_TEST__/$CODE/g" briefs/viralhit.md'
       - name: Agent
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
